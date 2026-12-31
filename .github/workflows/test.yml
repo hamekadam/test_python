@@ -1,0 +1,30 @@
+name: tests
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  REGISTRY: ghcr.io
+  PROJECT_KEY: github-action-example
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+ 
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13' 
+      - run: pip install -r requirements.txt
+      - run: pytest --cov > coverage.txt
+
+      
+      - uses: actions/upload-artifact@v7
+        with:
+          path: path/to/artifact/coverage.txt
+          archive: false
+
+     
